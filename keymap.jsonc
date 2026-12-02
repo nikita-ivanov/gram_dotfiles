@@ -1,27 +1,11 @@
 [
-  // Disable Zed's default `space` (vim "move forward one char") so it can act as
-  // a leader key, and apply Helix-style `s` word jump.
+  // disable Zed's default space since it's used as leader key in vim mode
   {
     "context": "VimControl && !menu",
     "bindings": {
       "space": null,
     },
   },
-
-  // Emulate `ctrl-/` from nvim — toggle terminal panel from anywhere.
-  {
-    "context": "Terminal",
-    "bindings": {
-      "ctrl-/": "terminal_panel::Toggle",
-    },
-  },
-  // {
-  //   "context": "Picker > Editor",
-  //   "bindings": {
-  //     "ctrl p": "picker::TogglePreview",
-  //   },
-  // },
-  // Global: debugger step-into. f11 is safe to bind unscoped.
   {
     "bindings": {
       "f11": "debugger::StepInto",
@@ -31,7 +15,6 @@
       "ctrl-l": "workspace::ActivatePaneRight"
     },
   },
-
   // make tab navigation to be ordinal instead of last visited
   {
     "context": "Pane",
@@ -40,7 +23,6 @@
       "ctrl-shift-tab": "pane::ActivatePreviousItem",
     },
   },
-
   // Hover / signature in any editor mode (insert + normal + visual).
   {
     "context": "Editor",
@@ -57,60 +39,48 @@
       "shift-l": "pane::ActivateNextItem",
     }
   },
-  // Main leader bindings (normal + visual mode in an editor).
+  // main lazyvim style bindings
   {
     "context": "Editor && (vim_mode == normal || vim_mode == visual) && !VimWaiting && !menu",
     "bindings": {
-      // File navigation (LazyVim convention)
-      "space f f": [
-        "task::Spawn",
-        { "task_name": "tv:find-files", "reveal_target": "center" },
-      ],
-      // "space f g": [
-      //   "task::Spawn",
-      //   { "task_name": "tv:find-in-files", "reveal_target": "center" },
-      // ],
+      "g u ": "vim::ConvertToUpperCase",
       "space f r": "tab_switcher::Toggle",
       "space ,": "tab_switcher::Toggle",
+      "space o f": "workspace::Open",
+      "g r": "editor::FindAllReferences",
 
-      // Symbols (built-in `gs` for in-file symbols)
+      // lazyvim's leader s S but global symbol search; use builtin gs for local symbol search
       "space s s": "project_symbols::Toggle",
 
-      // Explorer
       "space e": "pane::RevealInProjectPanel",
-      "space d u": "debug_panel::Toggle",
 
-      // Copy paths
+      // copy paths
       "space y p": "workspace::CopyPath",
       "space y n": "workspace::CopyRelativePath",
 
-      // Git
+      // git
       "space g g": [
-        "task::Spawn",
-        { "task_name": "lazygit", "reveal_target": "center" },
+          "task::Spawn",
+          { "task_name": "lazygit", "reveal_target": "center" }
       ],
       "space g b": "git::Blame",
 
-      // Function/class navigation (tree-sitter)
+      // function navigation
       "] f": "vim::NextMethodStart",
       "[ f": "vim::PreviousMethodStart",
       "] F": "vim::NextMethodEnd",
       "[ F": "vim::PreviousMethodEnd",
 
-      // Git hunk navigation
+      // git hunk navigation (same as built in [c and ]c)
       "] h": "editor::GoToHunk",
       "[ h": "editor::GoToPreviousHunk",
 
-      // Diagnostics navigation
-      "] d": "editor::GoToDiagnostic",
-      "[ d": "editor::GoToPreviousDiagnostic",
-
-      // Window splits (LazyVim convention)
+      // window splits
       "space w v": "pane::SplitRight",
       "space w s": "pane::SplitDown",
       "space w d": "pane::CloseActiveItem",
 
-      // Misc (from LazyVim)
+      // misc
       "space b d": "pane::CloseActiveItem",
       "space /": "pane::DeploySearch",
       "space space": "file_finder::Toggle",
@@ -119,13 +89,14 @@
       "space x x": "diagnostics::Deploy",
       "space u h": "editor::ToggleInlayHints",
 
-      "g r": "editor::FindAllReferences",
+      // close tabs to the right/left
+      "space w l": "pane::CloseItemsToTheRight",
+      "space w h": "pane::CloseItemsToTheLeft",
 
-      "space t t": "workspace::NewCenterTerminal"
+      "space t t": "workspace::NewCenterTerminal",
     },
   },
 
-  // Pane navigation from dock/panel.
   {
     "context": "Dock || ProjectPanel",
     "bindings": {
@@ -136,7 +107,6 @@
     },
   },
 
-  // Project panel specifics.
   {
     "context": "ProjectPanel",
     "bindings": {
