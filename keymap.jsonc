@@ -5,9 +5,6 @@
     "context": "VimControl && !menu",
     "bindings": {
       "space": null,
-      "s": "vim::HelixJumpToWord",
-      "f": "vim::HelixJumpToWord",
-      // "f": "vim::PushFlash",
     },
   },
 
@@ -69,7 +66,6 @@
         "task::Spawn",
         { "task_name": "tv:find-files", "reveal_target": "center" },
       ],
-      // "space f s": "text_finder::Toggle",
       // "space f g": [
       //   "task::Spawn",
       //   { "task_name": "tv:find-in-files", "reveal_target": "center" },
