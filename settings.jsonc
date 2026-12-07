@@ -27,6 +27,7 @@
   },
   "terminal": {
     "font_size": 14.0,
+    "shell": {"program": "/Users/nivanov/.nix-profile/bin/fish"}
   },
   "git": {
     "inline_blame": {
@@ -36,7 +37,7 @@
   "theme": {
     "mode": "system",
     "light": "Gruvbox Light Hard",
-    "dark": "Ferra",
+    "dark": "Gram Dark",
   },
   "debugger": {
     "dock": "bottom",
